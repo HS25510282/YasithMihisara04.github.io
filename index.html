@@ -1,365 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <met#aeb3b8et="utf-8">
-        <title>DarkCV - Bootstrap CV Resume Template</title>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="Free Website Template" name="keywords">
-        <meta content="Free Website Template" name="description">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanuja Jananajith Kariyawasam - Molecular Biology Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {
+      font-family:'Poppins',sans-serif;
+      background:#f7fafd;
+      color:#333;
+      scroll-behavior:smooth;
+      overflow-x:hidden;
+    }
 
-        <!-- Favicon -->
-        <link href="img/favicon.ico" rel="icon">
+    /* Animated molecular background */
+    #particles-js {
+      position:fixed;
+      top:0;left:0;width:100%;height:100%;
+      z-index:-1;
+      background:linear-gradient(135deg,#dff6ff,#f7fafd);
+    }
 
-        <!-- Google Web Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    nav {
+      position:fixed;top:0;width:100%;
+      background:rgba(255,255,255,0.9);
+      backdrop-filter:blur(10px);
+      display:flex;justify-content:center;gap:30px;
+      padding:15px 0;z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+    nav a {
+      text-decoration:none;color:#0088cc;
+      font-weight:600;letter-spacing:1px;
+      transition:color 0.3s ease;
+    }
+    nav a:hover {color:#00c6ff;}
 
-        <!-- Icon Font Stylesheet -->
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    header {
+      min-height:100vh;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:20px;
+    }
+    header img {
+      width:150px;height:150px;border-radius:50%;
+      border:4px solid #00c6ff;margin-bottom:20px;
+      box-shadow:0 0 20px rgba(0,198,255,0.3);
+      animation:float 4s ease-in-out infinite;
+    }
+    @keyframes float {0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);}}
 
-        <!-- Libraries Stylesheet -->
-        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-        <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-        <link href="lib/animate/animate.min.css" rel="stylesheet">
+    header h1 {font-size:2.4rem;color:#0088cc;margin-bottom:5px;}
+    header h2 {font-size:1.1rem;color:#555;}
 
-        <!-- Customized Bootstrap Stylesheet -->
-        <link href="css/bootstrap.min.css" rel="stylesheet">
+    section {
+      max-width:900px;margin:80px auto;padding:40px 25px;
+      background:rgba(255,255,255,0.85);
+      border-radius:20px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.05);
+      opacity:0;transform:translateY(40px);
+      transition:all 0.8s ease;
+    }
+    section.visible {opacity:1;transform:translateY(0);}
+    section h2 {
+      text-align:center;color:#0088cc;margin-bottom:15px;
+      font-size:1.8rem;
+      position:relative;
+    }
+    section h2::after {
+      content:"";
+      position:absolute;bottom:-5px;left:50%;
+      transform:translateX(-50%);
+      width:50px;height:3px;background:#00c6ff;
+      border-radius:5px;
+    }
 
-        <!-- Template Stylesheet -->
-        <link href="css/style.css" rel="stylesheet">
-    </head>
+    ul {list-style:none;padding-left:0;}
+    li {margin-bottom:8px;}
 
-    <body>
-  <!-- Spinner Start -->
-        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-                <span class="sr-only">Loading...</span>
-            </div>
-        </div>
-        <!-- Spinner End -->
+    /* Resume button */
+    .button {
+      display:inline-block;
+      padding:12px 25px;
+      margin-top:15px;
+      color:white;
+      background:linear-gradient(135deg,#00c6ff,#00ffaa);
+      font-weight:700;border-radius:8px;
+      box-shadow:0 4px 15px rgba(0,198,255,0.3);
+      transition:transform 0.3s ease;
+      text-decoration:none;
+    }
+    .button:hover {transform:scale(1.05);}
+    .contact p {text-align:center;margin:5px 0;}
+  </style>
+</head>
+<body>
 
-        <div class="container">
-            <div class="row g-5">
-                <div class="col-lg-4 sticky-lg-top vh-100">
-                    <div class="d-flex flex-column h-100 text-center overflow-auto shadow">
-                        <img class="w-100 img-fluid mb-4" src="img/profile.jpg" alt="Image">
-                        <h1 class="text-primary mt-2">Yasith Mihisara</h1>
-                        <div class="mb-4" style="height: 22px;">
-                          <h4 class="typed-text-output d-inline-block text-light"></h4>
-                            <div class="typed-text d-none">Biotechnology Undergraduate</div>
-                        </div>
-                        <div class="d-flex justify-content-center mt-auto mb-3">
-                            <a class="btn btn-secondary btn-square mx-1" href="#"><i class="fab fa-twitter"></i></a>
-                            <a class="btn btn-secondary btn-square mx-1" href="#"><i class="fab fa-facebook-f"></i></a>
-                            <a class="btn btn-secondary btn-square mx-1" href="#"><i class="fab fa-linkedin-in"></i></a>
-                            <a class="btn btn-secondary btn-square mx-1" href="#"><i class="fab fa-instagram"></i></a>
-                        </div>
-                        <div class="d-flex align-items-end justify-content-between border-top">
-                            <a href="" class="btn w-50 border-end">Download CV</a>
-                            <a href="#contact" class="btn w-50 btn-scroll">Contact Me</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-8">
-                    <!-- About Start -->
-                    <section class="py-5 border-bottom wow fadeInUp" data-wow-delay="0.1s">
-                        <h1 class="title pb-3 mb-5">About Me</h1>
-                        <p>I am a passionate undergraduate about applying biotechnology to solve real-world problems in healthcare, agriculture, and environmental sustainability. Driven by curiosity and a commitment to innovation, I aim to contribute to cutting-edge research and development that enhances quality of life and promotes sustainable solutions.
-							
-							Also passionate about harnessing agricultural and industrial biotechnology to drive sustainable solutions in food production, crop improvement, and bio-based manufacturing. I am motivated to contribute to innovations that enhance agricultural productivity, reduce environmental impact, and support global food and energy security through science-driven approaches..</p>
-                        <div class="row mb-4">
-                            <div class="col-sm-6 py-1">
-                                <span class="fw-medium text-primary">Name:</span> Yasith Mihisara Aluthgama
-                            </div>
-                            <div class="col-sm-6 py-1">
-                            <span class="fw-medium text-primary">Birthday:</span> 14&nbsp; February 2004</div>
-                            <div class="col-sm-6 py-1">
-                                <span class="fw-medium text-primary">Degree:</span> BSc (Hons) in Biotechnology
-                            </div>
-                            <div class="col-sm-6 py-1">
-                            <span class="fw-medium text-primary">Experience:</span> Year ... </div>
-                            <div class="col-sm-6 py-1">
-                            <span class="fw-medium text-primary">Phone:</span> +94 701319533 </div>
-                            <div class="col-sm-6 py-1">
-                            <span class="fw-medium text-primary">Email:</span> &nbsp;aluthgamayasith@gmail.com</div>
-                            <div class="col-sm-6 py-1">
-                                <span class="fw-medium text-primary">Address:</span> 1/128,Meepitiya,Kegalle
-                            </div>
-                            <div class="col-sm-6 py-1">
-                                <span class="fw-medium text-primary">Freelance:</span> Available
-                            </div>
-                        </div>
-                       
+<div id="particles-js"></div>
 
-                    <!-- Skills Start -->
-                    <section class="py-5 border-bottom wow fadeInUp" data-wow-delay="0.1s">
-                        <h1 class="title pb-3 mb-5">Education</h1>
-						    <div class="border-start border-2 border-light pt-2 ps-5">
-                            <div class="position-relative mb-4">
-                                <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-    <h3 class="mb-1">❖ BSC (HONS) IN BIOTECHNOLOGY SLIIT</h3>
-                                <p>Currently pursuing a BSc in Biotechnology, developing strong foundations in molecular biology, bioinformatics, and agricultural biotechnology, with a passion for applying science to solve real-world challenges&nbsp; &nbsp;</p>
-								<p><h4>Key modules</h4></p>
-                                <body>
+<nav>
+  <a href="#about">About</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+  <a href="HS25510285.pdf" class="button" download>Download CV</a>
+</nav>
 
-  
+<header>
+  <img src="Untitled-3.jpg" alt="Vanuja Jananajith Kariyawasam">
+  <h1>Vanuja Jananajith Kariyawasam</h1>
+  <h2>Biotechnology Undergraduate | Molecular Science Enthusiast</h2>
+</header>
 
+<section id="about" class="animate">
+  <h2>About Me</h2>
+  <p>I am a Biotechnology student with well-gained experiences in laboratory and academics. I manage workloads effectively, supported by my background as a sports person and a high GPA. My goal is to apply scientific insight to contribute meaningfully to innovative molecular science research and pursue a PhD, specializing in advanced molecular techniques like PCR and data interpretation.</p>
+</section>
+
+<section id="education" class="animate">
+  <h2>Education</h2>
   <ul>
-    <li>Microbiology&nbsp;</li>
-    <li>Bioprocess Engineering</li>
-    <li>Genetic Engineering&nbsp;</li>
-    <li>Molecular Biology&nbsp;</li>
-	<li>Analytical Chemistry&nbsp;</li>
-	  <li>Plant Tissue Culture&nbsp;</li>
+    <li><strong>BSc (Hons) in Biotechnology</strong> – Sri Lanka Institute of Information Technology (SLIIT), 2025–2029 (Expected)</li>
+    <li><strong>Advanced Level:</strong> Mahinda College (2021–2024) – 1C, 2S</li>
+    <li><strong>Ordinary Level:</strong> Mahinda College – 6As, 2Bs, 1C</li>
   </ul>
+</section>
+
+<section id="skills" class="animate">
+  <h2>Skills & Languages</h2>
+  <ul>
+    <li>Research and Data Analysis</li>
+    <li>Laboratory Techniques (PCR, Gel Electrophoresis)</li>
+    <li>Analytical Thinking</li>
+    <li>Languages: English, Sinhala</li>
+  </ul>
+</section>
+
+<section id="contact" class="animate contact">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:jjanajithkariyawasam@gmail.com">jjanajithkariyawasam@gmail.com</a></p>
+  <p>Phone: +94 766004315</p>
+  <p>Address: 4/12B, Hirimbura Cross Road, Galle</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+  // Particle animation
+  particlesJS("particles-js", {
+    "particles": {
+      "number": {"value": 60},
+      "color": {"value": "#00c6ff"},
+      "shape": {"type": "circle"},
+      "opacity": {"value": 0.4},
+      "size": {"value": 3},
+      "line_linked": {"enable": true,"distance": 150,"color": "#00ffaa","opacity": 0.4,"width": 1},
+      "move": {"enable": true,"speed": 2,"direction": "none"}
+    }
+  });
+
+  // Scroll reveal
+  const sections=document.querySelectorAll('.animate');
+  function reveal() {
+    const trigger=window.innerHeight*0.85;
+    sections.forEach(sec=>{
+      const top=sec.getBoundingClientRect().top;
+      if(top<trigger) sec.classList.add('visible');
+    });
+  }
+  window.addEventListener('scroll',reveal);
+  window.addEventListener('load',reveal);
+</script>
 
 </body>
-</html>
-                            </div>
-                            <div class="position-relative mb-4">
-                                <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                <h3 class="mb-1">❖ Diploma in Information Technology, ESOFT</h3>
-                                <p class="mb-2"> <small>Areas Covered</small></p>
-								<ul>
-    <li> MS Office</li>
-    <li>Programming Fundamentals</li>
-    <li>Database 
-Management</li>
-    <li> Networking Basics</li>
-	
-  </ul>
-                                <div class="position-relative mb-4">
-                                <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                <h3 class="mb-1">❖Advance Level</h3>
-                                <p class="mb-2"> <small>School</small></p>
-								<ul>
-    <li>St Marys College  [2010-2014]</li>
-    <li>Pinnawala Central College [2015-2023]</li>
-   
-  </ul>
-           
-                             
-                        
-							
-						 <!-- Skills Start -->
-                    <section class="py-5 border-bottom wow fadeInUp" data-wow-delay="0.1s">
-                        <h1 class="title pb-3 mb-5">Skills</h1>
-						    <div class="border-start border-2 border-light pt-2 ps-5">
-                            <div class="position-relative mb-4">
-                                <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                <h2 class="mb-1">Technical Skills</h2>
-                                <p>As a biotechnology undergraduate, I am building a strong foundation in both laboratory and computational techniques. These skills empower me to tackle complex scientific challenges with confidence. Continuous learning, critical thinking, and effective collaboration drive my growth in the field of biotechnology.</p>
-                                <body>
-
-  
-
-  <ul>
-    <li>PCR, Gel Electrophoresis, ELISA&nbsp;</li>
-    <li>Spectrophotometry</li>
-    <li>Attention to Detail</li>
-    <li>Aseptic Techniques &amp; Microbial Culture</li>
-	<li>DNA/RNA Extraction</li>
-	  <li>Use of analytical 
-instruments</li>
-  </ul>
-
-</body>
-</html>
-                            </div>
-                            <div class="position-relative mb-4">
-                                <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                <h5 class="mb-1">Soft Skills</h5>
-                                <p class="mb-2"> <small>Strong communication, teamwork, and time management are essential for success in biotechnology. These soft skills help me collaborate effectively and solve problems efficiently. By honing critical thinking and adaptability, I can contribute meaningfully to any scientific project</small></p>
-								<ul>
-    <li>Scientific Communication</li>
-    <li>Time Management</li>
-    <li>Attention to Detail</li>
-    <li>Teamwork and Collaboration</li>
-	<li>Critical Thinking</li>
-  </ul>
-                                <p>&nbsp;</p>
-                            </div>
-                           
-						
-                        
-
-                    <!-- Expericence Start -->
-                    <section class="py-5 wow fadeInUp" data-wow-delay="0.1s">
-                        <h1 class="title pb-3 mb-5">Expeirence</h1>
-                        <div class="border-start border-2 border-light pt-2 ps-5">
-                            <div class="position-relative mb-4">
-                                <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                <h5 class="mb-1">yasith</h5>
-                                <p class="mb-2">Soft Company | <small>2000 - 2050</small></p>
-                                <p>Tempor eos dolore amet tempor dolor tempor. Dolore ea magna sit amet dolor eirmod. Eos ipsum est tempor dolor. Clita lorem kasd sed ea lorem diam ea lorem eirmod duo sit ipsum stet lorem diam</p>
-                            </div>
-                            <div class="position-relative mb-4">
-                                <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                <h5 class="mb-1">Web Designer</h5>
-                                <p class="mb-2">Soft Company | <small>2000 - 2050</small></p>
-                                <p>Tempor eos dolore amet tempor dolor tempor. Dolore ea magna sit amet dolor eirmod. Eos ipsum est tempor dolor. Clita lorem kasd sed ea lorem diam ea lorem eirmod duo sit ipsum stet lorem diam</p>
-                            </div>
-                            <div class="position-relative mb-4">
-                                <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                <h5 class="mb-1">Web Designer</h5>
-                                <p class="mb-2">Soft Company | <small>2000 - 2050</small></p>
-                                <p>Tempor eos dolore amet tempor dolor tempor. Dolore ea magna sit amet dolor eirmod. Eos ipsum est tempor dolor. Clita lorem kasd sed ea lorem diam ea lorem eirmod duo sit ipsum stet lorem diam</p>
-                            </div>
-                        </div>
-                    </section>
-                    <!-- Expericence End -->
-						
-					
-
-                  
-                    <!-- Portfolio Start -->
-                    <section class="py-5 border-bottom wow fadeInUp" data-wow-delay="0.1s">
-                        <h1 class="title pb-3 mb-5">Portfolio</h1>
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="row">
-                                    <div class="col-12 text-center mb-2">
-                                        <ul class="list-inline mb-4" id="portfolio-flters">
-                                            <li class="btn btn-secondary active"  data-filter="*"><i class="fa fa-star me-2"></i>All</li>
-                                            <li class="btn btn-secondary" data-filter=".first"><i class="fa fa-laptop-code me-2"></i>Design</li>
-                                            <li class="btn btn-secondary" data-filter=".second"><i class="fa fa-mobile-alt me-2"></i>Development</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="row portfolio-container">
-                                    <div class="col-md-6 mb-4 portfolio-item first">
-                                        <div class="position-relative overflow-hidden mb-2">
-                                            <img class="img-fluid w-100" src="img/portfolio-1.jpg" alt="">
-                                            <div class="portfolio-btn d-flex align-items-center justify-content-center">
-                                                <a href="img/portfolio-1.jpg" data-lightbox="portfolio">
-                                                    <i class="bi bi-plus text-light"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 mb-4 portfolio-item second">
-                                        <div class="position-relative overflow-hidden mb-2">
-                                            <img class="img-fluid w-100" src="img/portfolio-2.jpg" alt="">
-                                            <div class="portfolio-btn d-flex align-items-center justify-content-center">
-                                                <a href="img/portfolio-2.jpg" data-lightbox="portfolio">
-                                                    <i class="bi bi-plus text-light"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 mb-4 portfolio-item first">
-                                        <div class="position-relative overflow-hidden mb-2">
-                                            <img class="img-fluid w-100" src="img/portfolio-3.jpg" alt="">
-                                            <div class="portfolio-btn d-flex align-items-center justify-content-center">
-                                                <a href="img/portfolio-3.jpg" data-lightbox="portfolio">
-                                                    <i class="bi bi-plus text-light"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 mb-4 portfolio-item second">
-                                        <div class="position-relative overflow-hidden mb-2">
-                                            <img class="img-fluid w-100" src="img/portfolio-4.jpg" alt="">
-                                            <div class="portfolio-btn d-flex align-items-center justify-content-center">
-                                                <a href="img/portfolio-4.jpg" data-lightbox="portfolio">
-                                                    <i class="bi bi-plus text-light"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    <!-- Portfolio End -->
-
-                   
-                    <!-- Contact Start -->
-                    <section class="py-5 wow fadeInUp" data-wow-delay="0.1s" id="contact">
-                        <h1 class="title pb-3 mb-5">Contact Me</h1>
-						<p class="mb-4">The contact form is currently inactive. Get a functional and working contact form with Ajax & PHP in a few minutes. Just copy and paste the files, add a little code and you're done. <a href="https://htmlcodex.com/contact-form">Download Now</a></p>
-                        <form>
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control border-0 bg-secondary" id="name" placeholder="Your Name">
-                                        <label for="name">Your Name</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="email" class="form-control border-0 bg-secondary" id="email" placeholder="Your Email">
-                                        <label for="email">Your Email</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control border-0 bg-secondary" id="subject" placeholder="Subject">
-                                        <label for="subject">Subject</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <textarea class="form-control border-0 bg-secondary" placeholder="Leave a message here" id="message" style="height: 200px"></textarea>
-                                        <label for="message">Message</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <button class="btn btn-primary w-100 py-3" type="submit">Send Message</button>
-                                </div>
-                            </div>
-                        </form>
-                    </section>
-                    <!-- Contact End -->
-
-                    <!-- Footer Start -->
-                    <section class="wow fadeIn" data-wow-delay="0.1s">
-                        <div class="bg-secondary text-light text-center p-5">
-                            <div class="d-flex justify-content-center mb-4">
-                                <a class="btn btn-dark btn-square mx-1" href="#"><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-dark btn-square mx-1" href="#"><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-dark btn-square mx-1" href="#"><i class="fab fa-linkedin-in"></i></a>
-                                <a class="btn btn-dark btn-square mx-1" href="#"><i class="fab fa-instagram"></i></a>
-                            </div>
-                            <div class="d-flex justify-content-center mb-3">
-                                <a class="text-light px-3 border-end" href="#">Privacy</a>
-                                <a class="text-light px-3 border-end" href="#">Terms</a>
-                                <a class="text-light px-3 border-end" href="#">FAQs</a>
-                                <a class="text-light px-3" href="#">Help</a>
-                            </div>
-							
-                            <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-							<p class="m-0">&copy; All Rights Reserved. Designed by <a href="https://htmlcodex.com">HTML Codex</a></p>
-                        </div>
-                    </section>
-                    <!-- Footer End -->
-                </div>
-            </div>
-        </div>
-
-        
-        <!-- Back to Top -->
-        <a href="#" class="back-to-top"><i class="fa fa-angle-double-up"></i></a>
-        
-        <!-- JavaScript Libraries -->
-        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-        <script src="lib/wow/wow.min.js"></script>
-        <script src="lib/typed/typed.min.js"></script>
-        <script src="lib/easing/easing.min.js"></script>
-        <script src="lib/waypoints/waypoints.min.js"></script>
-        <script src="lib/counterup/counterup.min.js"></script>
-        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-        <script src="lib/isotope/isotope.pkgd.min.js"></script>
-        <script src="lib/lightbox/js/lightbox.min.js"></script>
-
-        <!-- Contact Javascript File -->
-        <script src="mail/jqBootstrapValidation.min.js"></script>
-        <script src="mail/contact.js"></script>
-
-        <!-- Template Javascript -->
-        <script src="js/main.js"></script>
-    </body>
 </html>
